@@ -2,6 +2,7 @@ import * as React from "react";
 
 const PANDEMIC_TIME = new Date(1583949600000); // March 11 2020 18:00 UTC
 const MARCH_TIME = new Date(1583060400000);// March 1 2020 12:00 UTC
+const PHEIC_END_TIME = new Date('2023-05-04T15:00:00Z'); // May 4 2023 15:00 UTC (17:00 CEST)
 
 export default class Home extends React.Component<{}, {showMarch: boolean}> {
   state = { showMarch: false };
@@ -18,10 +19,13 @@ export default class Home extends React.Component<{}, {showMarch: boolean}> {
 
         <h2>This declaration has lasted</h2>
         <h1><Timer target={PANDEMIC_TIME}>a very long time</Timer></h1>
-        <h2>(so far)</h2>
+        <h2>(so far)<sup className="fn-ref"><a href="#pheic-note">1</a></sup></h2>
         <h2>
             See also <a href="https://ismarchoveryet.com" target="_blank" rel="noopener noreferrer">Is March Over Yet?</a>
         </h2>
+        <p id="pheic-note" className="footnote">
+            <sup>1</sup> While the WHO has not formally retracted its pandemic characterization, it ended the <a href="https://www.who.int/news/item/05-05-2023-statement-on-the-fifteenth-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-coronavirus-disease-(covid-19)-pandemic" target="_blank" rel="noopener noreferrer">Public Health Emergency of International Concern</a> on May 5, 2023 following its committee meeting ending May 4, 2023 at 15:00 UTC (<Timer target={PHEIC_END_TIME}>a long time</Timer> ago).
+        </p>
     </>;
   }
 }
@@ -75,12 +79,13 @@ class Timer extends React.Component<{target: Date, source?: Date, dayer?: false 
   state: TimerState = {}
 
   private mounted = true;
-  private updater: number | null = null;
+  private intervalId: number | null = null;
 
   componentDidMount(): void {
+    this.mounted = true;
     this.setState(this.newTimerState());
-    setInterval(() => {
-      if (!this.mounted) return false;
+    this.intervalId = window.setInterval(() => {
+      if (!this.mounted) return;
       this.setState(this.newTimerState);
     }, 500);
   }
@@ -105,8 +110,10 @@ class Timer extends React.Component<{target: Date, source?: Date, dayer?: false 
   componentWillUnmount(): void {
     this.mounted = false;
 
-    clearInterval(this.updater);
-    this.updater = null;
+    if (this.intervalId !== null) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
   }
 
   componentDidUpdate(prevProps: Readonly<{ target: Date; source?: Date; dayer?: false | true | 'date'; dayString?: string; suffix?: string}>, prevState: Readonly<TimerState>, snapshot?: any): void {
