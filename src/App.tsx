@@ -1,5 +1,4 @@
 import * as React from "react";
-import Head from "next/head";
 
 const PANDEMIC_TIME = new Date(1583949600000); // March 11 2020 18:00 UTC
 const MARCH_TIME = new Date(1583060400000);// March 1 2020 12:00 UTC
@@ -13,17 +12,6 @@ export default class Home extends React.Component<{}, {showMarch: boolean}> {
   render() {
     const { showMarch } = this.state;
     return <>
-      <Head>
-        <title>The COVID-19 Pandemic</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        <meta property="og:title" content="The COVID-19 pandemic" />
-        <meta property="og:description" content="A timer for the COVID-19 Pandemic" />
-        <meta name="twitter:title" content="The COVID-19 Pandemic" />
-        <meta name="twitter:description" content="A timer for the COVID-19 Pandemic" />
-        <meta property="og:url" content="https://covid.guys.wtf" />
-      </Head>
-
         <h2>Welcome To</h2>
         <h1 onClick={this.toggleMarch}>{ showMarch ? <Timer target={MARCH_TIME} dayer='date' dayString={"March"} suffix="2020">March ??? 2020</Timer> : <Timer target={PANDEMIC_TIME} dayer>Day ???</Timer> }</h1>
         <h2>The WHO declared the <a href="https://covid19.who.int/" target="_blank" rel="noopener noreferrer">COVID-19 outbreak</a> a pandemic on <em><DisplayUTCDate date={PANDEMIC_TIME} /></em> around <em><DisplayUTCTime date={PANDEMIC_TIME} /></em>.</h2>
